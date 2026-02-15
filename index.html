@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Home - John Developer</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.6;
+                transition:
+                    background-color 0.3s ease,
+                    color 0.3s ease;
+            }
+
+            body.light-mode {
+                background-color: #f5f5f5;
+                color: #333;
+            }
+
+            body.dark-mode {
+                background-color: #1a1a1a;
+                color: #e0e0e0;
+            }
+
+            header {
+                padding: 1.5rem 0;
+                box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+                transition: background-color 0.3s ease;
+            }
+
+            body.light-mode header {
+                background-color: #ffffff;
+            }
+
+            body.dark-mode header {
+                background-color: #242424;
+            }
+
+            header nav {
+                max-width: 75rem;
+                margin: 0 auto;
+                padding: 0 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            header nav h1 {
+                font-size: 1.75rem;
+            }
+
+            header nav ul {
+                list-style: none;
+                display: flex;
+                gap: 2rem;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            header nav ul li a {
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s ease;
+                font-size: 1rem;
+            }
+
+            body.light-mode header nav ul li a {
+                color: #333;
+            }
+
+            body.dark-mode header nav ul li a {
+                color: #e0e0e0;
+            }
+
+            header nav ul li a:hover {
+                color: #4a90e2;
+            }
+
+            header nav ul li a.active {
+                color: #4a90e2;
+                border-bottom: 0.125rem solid #4a90e2;
+                padding-bottom: 0.25rem;
+            }
+
+            .theme-toggle {
+                background: none;
+                border: 0.125rem solid;
+                padding: 0.5rem 1rem;
+                border-radius: 1.25rem;
+                cursor: pointer;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+            }
+
+            body.light-mode .theme-toggle {
+                border-color: #333;
+                color: #333;
+            }
+
+            body.dark-mode .theme-toggle {
+                border-color: #e0e0e0;
+                color: #e0e0e0;
+            }
+
+            .theme-toggle:hover {
+                background-color: #4a90e2;
+                border-color: #4a90e2;
+                color: white;
+            }
+
+            main {
+                max-width: 75rem;
+                margin: 0 auto;
+                padding: 3rem 2rem;
+                min-height: calc(100vh - 15rem);
+            }
+
+            .hero {
+                text-align: center;
+                padding: 4rem 0;
+            }
+
+            .hero img {
+                width: 20rem;
+                height: 20rem;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-bottom: 2rem;
+                box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 1.25rem;
+                margin-bottom: 2rem;
+            }
+
+            body.light-mode .hero p {
+                color: #666;
+            }
+
+            body.dark-mode .hero p {
+                color: #b0b0b0;
+            }
+
+            .cta-button {
+                display: inline-block;
+                padding: 0.875rem 2rem;
+                background-color: #4a90e2;
+                color: white;
+                text-decoration: none;
+                border-radius: 0.3125rem;
+                font-weight: 600;
+                transition: background-color 0.3s ease;
+            }
+
+            .cta-button:hover {
+                background-color: #357abd;
+            }
+
+            footer {
+                text-align: center;
+                padding: 2rem;
+                margin-top: 4rem;
+                transition: background-color 0.3s ease;
+            }
+
+            body.light-mode footer {
+                background-color: #ffffff;
+                color: #666;
+            }
+
+            body.dark-mode footer {
+                background-color: #242424;
+                color: #b0b0b0;
+            }
+
+            @media (max-width: 48rem) {
+                header nav {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                header nav ul {
+                    gap: 1rem;
+                }
+
+                .hero h2 {
+                    font-size: 2rem;
+                }
+
+                .hero p {
+                    font-size: 1rem;
+                }
+            }
+        </style>
+    </head>
+    <body class="light-mode">
+        <header>
+            <nav>
+                <h1>John Developer</h1>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero">
+                <img src="k-dot.png" alt="Profile Picture" />
+                <h2>Hi, I'm John Developer</h2>
+                <p>Full-Stack Software Engineer & Problem Solver</p>
+                <a href="projects.html" class="cta-button">View My Work</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 John Developer. All rights reserved.</p>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>
